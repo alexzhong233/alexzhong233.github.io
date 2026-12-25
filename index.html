@@ -39,6 +39,10 @@
       --scanline: rgba(255, 255, 255, 0.018);
       --reticle: rgba(34, 211, 238, 0.65);
       --header-bg: rgba(7, 8, 10, 0.9);
+      --spotlight-a: rgba(34, 211, 238, 0.11);
+      --spotlight-b: rgba(52, 211, 153, 0.055);
+      --rim-glow: rgba(34, 211, 238, 0.55);
+      --panel-shadow-hover: 0 0 28px rgba(34, 211, 238, 0.10), inset 0 1px 0 rgba(34, 211, 238, 0.28);
       --font-mono: "JetBrains Mono", "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
     }
@@ -65,6 +69,10 @@
       --scanline: rgba(15, 23, 42, 0.012);
       --reticle: rgba(2, 132, 199, 0.72);
       --header-bg: rgba(243, 245, 248, 0.92);
+      --spotlight-a: rgba(2, 132, 199, 0.065);
+      --spotlight-b: rgba(5, 150, 105, 0.03);
+      --rim-glow: rgba(2, 132, 199, 0.42);
+      --panel-shadow-hover: 0 6px 22px rgba(2, 132, 199, 0.09), inset 0 1px 0 rgba(2, 132, 199, 0.28);
     }
 
     @media (prefers-color-scheme: light) {
@@ -90,6 +98,10 @@
         --scanline: rgba(15, 23, 42, 0.012);
         --reticle: rgba(2, 132, 199, 0.72);
         --header-bg: rgba(243, 245, 248, 0.92);
+      --spotlight-a: rgba(2, 132, 199, 0.065);
+      --spotlight-b: rgba(5, 150, 105, 0.03);
+      --rim-glow: rgba(2, 132, 199, 0.42);
+      --panel-shadow-hover: 0 6px 22px rgba(2, 132, 199, 0.09), inset 0 1px 0 rgba(2, 132, 199, 0.28);
       }
     }
 
@@ -125,6 +137,19 @@
       opacity: 0.7;
     }
 
+    /* Ambient mouse-following radial spotlight */
+    .cursor-spotlight {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(520px circle at var(--mx, 50vw) var(--my, 28vh), var(--spotlight-a), transparent 62%),
+        radial-gradient(280px circle at var(--mx, 50vw) var(--my, 28vh), var(--spotlight-b), transparent 55%);
+      transition: opacity 0.3s ease;
+    }
+    header, main, footer { position: relative; z-index: 2; }
+
     a { color: inherit; text-decoration: none; }
     button { font-family: inherit; }
     .container { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 20px; }
@@ -154,6 +179,24 @@
       bottom: -1px;
       right: -1px;
       border-width: 0 2px 2px 0;
+    }
+    .reticle {
+      transition: border-color 0.22s ease, box-shadow 0.24s ease, background 0.18s ease;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    }
+    .reticle:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--panel-shadow-hover);
+    }
+    .reticle:hover::before,
+    .reticle:hover::after {
+      filter: drop-shadow(0 0 6px var(--cyan));
+    }
+    .hero-main, .mod-card {
+      background-image: linear-gradient(90deg, transparent 8%, var(--rim-glow) 50%, transparent 92%);
+      background-size: 100% 1px;
+      background-repeat: no-repeat;
+      background-position: top center;
     }
 
     /* Top Telemetry Status Bar */
@@ -189,13 +232,13 @@
       width: 7px;
       height: 7px;
       background: var(--emerald);
-      box-shadow: 0 0 8px var(--emerald);
+      box-shadow: 0 0 6px var(--emerald), 0 0 14px rgba(52, 211, 153, 0.55);
       display: inline-block;
-      animation: pulse 2.4s ease-in-out infinite;
+      animation: pulse 2.2s ease-in-out infinite;
     }
     @keyframes pulse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.45; }
+      0%, 100% { opacity: 1; box-shadow: 0 0 6px var(--emerald), 0 0 16px rgba(52, 211, 153, 0.65); }
+      50% { opacity: 0.52; box-shadow: 0 0 3px var(--emerald), 0 0 6px rgba(52, 211, 153, 0.25); }
     }
     .telemetry {
       display: flex;
@@ -365,6 +408,13 @@
       border: 1px solid var(--border);
       background: var(--bg-panel);
       font-family: var(--font-mono);
+    }
+    .terminal-box {
+      transition: border-color 0.2s ease, box-shadow 0.22s ease;
+    }
+    .terminal-box:focus-within {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.28), 0 0 22px rgba(34, 211, 238, 0.14);
     }
     .terminal-bar {
       display: flex;
@@ -544,7 +594,10 @@
       transition: background 0.12s ease;
     }
     .spec-table tbody tr:last-child { border-bottom: 0; }
-    .spec-table tbody tr:hover { background: var(--bg-hover); }
+    .spec-table tbody tr:hover {
+      background: linear-gradient(90deg, rgba(34, 211, 238, 0.08), var(--bg-hover) 26%);
+      box-shadow: inset 2px 0 0 var(--cyan);
+    }
     .spec-table tbody tr.hidden { display: none; }
     .spec-table td {
       padding: 12px 14px;
@@ -619,8 +672,11 @@
       bottom: 0;
       z-index: 90;
       width: min(440px, 100vw);
-      background: var(--bg-panel);
+      background:
+        linear-gradient(90deg, transparent 5%, var(--rim-glow) 50%, transparent 95%) top / 100% 1px no-repeat,
+        var(--bg-panel);
       border-left: 1px solid var(--border-strong);
+      box-shadow: -18px 0 48px rgba(0, 0, 0, 0.45), -1px 0 18px rgba(34, 211, 238, 0.10);
       transform: translateX(100%);
       transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
       display: flex;
@@ -693,6 +749,18 @@
     .footer-links { display: flex; gap: 16px; flex-wrap: wrap; }
     .footer-links a:hover { color: var(--cyan); }
 
+    .tac-btn.primary:hover {
+      box-shadow: 0 0 18px rgba(34, 211, 238, 0.42);
+    }
+    .panel-header .live {
+      text-shadow: 0 0 8px rgba(52, 211, 153, 0.55);
+      animation: pulse 2.4s ease-in-out infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .led, .cursor, .panel-header .live { animation: none !important; }
+      .data-pulse { display: none; }
+      .cursor-spotlight { display: none; }
+    }
     @media (max-width: 920px) {
       .hero-grid { grid-template-columns: 1fr; }
       .telemetry { display: none; }
@@ -705,6 +773,7 @@
   </style>
 </head>
 <body>
+  <div class="cursor-spotlight" aria-hidden="true"></div>
   <header class="topbar">
     <div class="container topbar-inner">
       <a class="sys-id" href="#top">
@@ -752,15 +821,47 @@
             <span class="live">● NOMINAL</span>
           </div>
           <svg class="topo-svg" viewBox="0 0 360 196" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Project domains topology">
+            <defs>
+              <filter id="glow-cyan" x="-40%" y="-40%" width="180%" height="180%">
+                <feGaussianBlur stdDeviation="2.6" result="blur"/>
+                <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+              <filter id="glow-emerald" x="-40%" y="-40%" width="180%" height="180%">
+                <feGaussianBlur stdDeviation="2.6" result="blur"/>
+                <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+              <radialGradient id="hub-aura" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="var(--cyan)" stop-opacity="0.22"/>
+                <stop offset="100%" stop-color="var(--cyan)" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <!-- ambient hub aura -->
+            <circle cx="180" cy="98" r="64" fill="url(#hub-aura)"/>
             <!-- subtle concentric reticle -->
             <circle cx="180" cy="98" r="78" stroke="currentColor" stroke-opacity="0.09" stroke-dasharray="3 4"/>
-            <circle cx="180" cy="98" r="46" stroke="currentColor" stroke-opacity="0.12"/>
+            <circle cx="180" cy="98" r="46" stroke="currentColor" stroke-opacity="0.14"/>
             <!-- connector lines -->
-            <path d="M180 98 L68 42" stroke="var(--cyan)" stroke-opacity="0.55" stroke-width="1.2"/>
-            <path d="M180 98 L292 46" stroke="var(--cyan)" stroke-opacity="0.55" stroke-width="1.2"/>
-            <path d="M180 98 L180 166" stroke="var(--emerald)" stroke-opacity="0.55" stroke-width="1.2"/>
+            <path id="path-net" d="M180 98 L68 42" stroke="var(--cyan)" stroke-opacity="0.52" stroke-width="1.2"/>
+            <path id="path-ai" d="M180 98 L292 46" stroke="var(--cyan)" stroke-opacity="0.52" stroke-width="1.2"/>
+            <path id="path-sys" d="M180 98 L180 166" stroke="var(--emerald)" stroke-opacity="0.52" stroke-width="1.2"/>
+            <!-- traveling data pulses -->
+            <circle class="data-pulse" r="2.6" fill="var(--cyan)" filter="url(#glow-cyan)">
+              <animateMotion dur="3.4s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1">
+                <mpath href="#path-net"/>
+              </animateMotion>
+            </circle>
+            <circle class="data-pulse" r="2.6" fill="var(--cyan)" filter="url(#glow-cyan)">
+              <animateMotion dur="4.1s" begin="0.9s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1">
+                <mpath href="#path-ai"/>
+              </animateMotion>
+            </circle>
+            <circle class="data-pulse" r="2.6" fill="var(--emerald)" filter="url(#glow-emerald)">
+              <animateMotion dur="3.0s" begin="0.4s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1">
+                <mpath href="#path-sys"/>
+              </animateMotion>
+            </circle>
             <!-- central hub -->
-            <rect x="132" y="80" width="96" height="36" fill="var(--bg-panel-alt)" stroke="var(--cyan)" stroke-width="1.2"/>
+            <rect x="132" y="80" width="96" height="36" fill="var(--bg-panel-alt)" stroke="var(--cyan)" stroke-width="1.2" filter="url(#glow-cyan)"/>
             <text x="180" y="96" text-anchor="middle" fill="var(--text-strong)" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600">alexzhong233</text>
             <text x="180" y="109" text-anchor="middle" fill="var(--cyan)" font-family="JetBrains Mono, monospace" font-size="7.5">ROOT_NODE</text>
             <!-- node 01 -->
@@ -1317,6 +1418,26 @@
         applyTheme(themeOrder[(themeOrder.indexOf(cur) + 1) % themeOrder.length]);
       }
       themeBtn.addEventListener("click", cycleTheme);
+
+      // Ambient mouse spotlight (60fps rAF, disabled under prefers-reduced-motion)
+      if (!window.matchMedia || !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        let rafPending = false;
+        let lastX = window.innerWidth * 0.5;
+        let lastY = window.innerHeight * 0.28;
+        const rootStyle = document.documentElement.style;
+        window.addEventListener("pointermove", (e) => {
+          lastX = e.clientX;
+          lastY = e.clientY;
+          if (!rafPending) {
+            rafPending = true;
+            requestAnimationFrame(() => {
+              rootStyle.setProperty("--mx", lastX + "px");
+              rootStyle.setProperty("--my", lastY + "px");
+              rafPending = false;
+            });
+          }
+        }, { passive: true });
+      }
 
       // Init
       let savedLang = null;
