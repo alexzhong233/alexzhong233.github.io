@@ -808,6 +808,7 @@
           </div>
           <div class="hero-actions">
             <a class="tac-btn primary" href="#index" data-i18n="ctaIndex">&gt; EXPLORE_INDEX</a>
+            <a class="tac-btn" href="/diary/">DIARY</a>
             <a class="tac-btn" href="https://github.com/alexzhong233" target="_blank" rel="noopener noreferrer">GITHUB ↗</a>
             <a class="tac-btn" href="https://chord.alexzhong233.tech" target="_blank" rel="noopener noreferrer">CHORD</a>
             <a class="tac-btn" href="https://geardeck.alexzhong233.tech" target="_blank" rel="noopener noreferrer">GEARDECK</a>
@@ -901,6 +902,7 @@
           <button type="button" class="cmd-chip" data-cmd="filter ai">filter ai</button>
           <button type="button" class="cmd-chip" data-cmd="filter systems">filter systems</button>
           <button type="button" class="cmd-chip" data-cmd="cat about">cat about</button>
+          <button type="button" class="cmd-chip" data-cmd="cd diary">cd diary</button>
           <button type="button" class="cmd-chip" data-cmd="help">help</button>
           <button type="button" class="cmd-chip" data-cmd="clear">clear</button>
         </div>
@@ -983,6 +985,7 @@
       <span>© <span id="year">2026</span> alexzhong233 // EOF</span>
       <div class="footer-links">
         <a href="https://github.com/alexzhong233" target="_blank" rel="noopener noreferrer">GITHUB</a>
+        <a href="/diary/">DIARY</a>
         <a href="https://chord.alexzhong233.tech" target="_blank" rel="noopener noreferrer">CHORD</a>
         <a href="https://geardeck.alexzhong233.tech" target="_blank" rel="noopener noreferrer">GEARDECK</a>
         <a href="mailto:hello@alexzhong233.tech">hello@alexzhong233.tech</a>
@@ -1306,6 +1309,7 @@
             `  ls [all]                list all ${repos.length} public repositories\n` +
             `  filter openwrt|ai|sys   narrow spec table by domain\n` +
             `  cat about               print profile summary\n` +
+            `  cd diary | diary        open journal console (/diary/)\n` +
             `  theme                   cycle AUTO / LIGHT / DARK\n` +
             `  lang                    toggle EN / 中文\n` +
             `  clear                   clear console output`
@@ -1357,6 +1361,11 @@
         if (cmd === "lang") {
           applyLang(currentLang === "en" ? "zh" : "en");
           printOut(`<span class="ok">[OK]</span> language switched to <span class="hl">${currentLang.toUpperCase()}</span>.`);
+          return;
+        }
+        if (cmd === "cd diary" || cmd === "diary") {
+          printOut(`<span class="ok">[OK]</span> navigating to <span class="hl">/diary/</span>...`);
+          window.location.href = "/diary/";
           return;
         }
         printOut(`command not found: <span class="hl">${cmd}</span> — try <code>help</code>.`);

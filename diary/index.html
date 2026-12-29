@@ -1,0 +1,1778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>alexzhong233 // DIARY_LOG</title>
+  <meta name="description" content="Dynamic terminal-style diary and journal console of alexzhong233 with public/private visibility split.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    (function(){try{var t=localStorage.getItem("home_theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(_){}})();
+  </script>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #07080a;
+      --bg-panel: #0b0d11;
+      --bg-panel-alt: #0f1218;
+      --bg-hover: #141821;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(34, 211, 238, 0.42);
+      --border-subtle: rgba(255, 255, 255, 0.05);
+      --text: #94a0b0;
+      --text-strong: #eef1f4;
+      --text-dim: #5c6675;
+      --cyan: #22d3ee;
+      --cyan-soft: rgba(34, 211, 238, 0.10);
+      --emerald: #34d399;
+      --emerald-soft: rgba(52, 211, 153, 0.11);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.11);
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.12);
+      --grid-line: rgba(148, 163, 184, 0.045);
+      --scanline: rgba(255, 255, 255, 0.018);
+      --reticle: rgba(34, 211, 238, 0.65);
+      --header-bg: rgba(7, 8, 10, 0.9);
+      --spotlight-a: rgba(34, 211, 238, 0.11);
+      --spotlight-b: rgba(52, 211, 153, 0.055);
+      --rim-glow: rgba(34, 211, 238, 0.55);
+      --panel-shadow-hover: 0 0 28px rgba(34, 211, 238, 0.10), inset 0 1px 0 rgba(34, 211, 238, 0.28);
+      --font-mono: "JetBrains Mono", "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+
+    :root[data-theme="light"] {
+      color-scheme: light;
+      --bg: #f3f5f8;
+      --bg-panel: #ffffff;
+      --bg-panel-alt: #eef1f5;
+      --bg-hover: #f5f7fa;
+      --border: rgba(15, 23, 42, 0.13);
+      --border-strong: rgba(2, 132, 199, 0.5);
+      --border-subtle: rgba(15, 23, 42, 0.07);
+      --text: #475569;
+      --text-strong: #0b1018;
+      --text-dim: #64748b;
+      --cyan: #0284c7;
+      --cyan-soft: rgba(2, 132, 199, 0.09);
+      --emerald: #059669;
+      --emerald-soft: rgba(5, 150, 105, 0.10);
+      --amber: #d97706;
+      --amber-soft: rgba(217, 119, 6, 0.10);
+      --danger: #dc2626;
+      --danger-soft: rgba(220, 38, 38, 0.09);
+      --grid-line: rgba(15, 23, 42, 0.048);
+      --scanline: rgba(15, 23, 42, 0.012);
+      --reticle: rgba(2, 132, 199, 0.72);
+      --header-bg: rgba(243, 245, 248, 0.92);
+      --spotlight-a: rgba(2, 132, 199, 0.065);
+      --spotlight-b: rgba(5, 150, 105, 0.03);
+      --rim-glow: rgba(2, 132, 199, 0.42);
+      --panel-shadow-hover: 0 6px 22px rgba(2, 132, 199, 0.09), inset 0 1px 0 rgba(2, 132, 199, 0.28);
+    }
+
+    @media (prefers-color-scheme: light) {
+      :root:not([data-theme="dark"]) {
+        color-scheme: light;
+        --bg: #f3f5f8;
+        --bg-panel: #ffffff;
+        --bg-panel-alt: #eef1f5;
+        --bg-hover: #f5f7fa;
+        --border: rgba(15, 23, 42, 0.13);
+        --border-strong: rgba(2, 132, 199, 0.5);
+        --border-subtle: rgba(15, 23, 42, 0.07);
+        --text: #475569;
+        --text-strong: #0b1018;
+        --text-dim: #64748b;
+        --cyan: #0284c7;
+        --cyan-soft: rgba(2, 132, 199, 0.09);
+        --emerald: #059669;
+        --emerald-soft: rgba(5, 150, 105, 0.10);
+        --amber: #d97706;
+        --amber-soft: rgba(217, 119, 6, 0.10);
+        --danger: #dc2626;
+        --danger-soft: rgba(220, 38, 38, 0.09);
+        --grid-line: rgba(15, 23, 42, 0.048);
+        --scanline: rgba(15, 23, 42, 0.012);
+        --reticle: rgba(2, 132, 199, 0.72);
+        --header-bg: rgba(243, 245, 248, 0.92);
+        --spotlight-a: rgba(2, 132, 199, 0.065);
+        --spotlight-b: rgba(5, 150, 105, 0.03);
+        --rim-glow: rgba(2, 132, 199, 0.42);
+        --panel-shadow-hover: 0 6px 22px rgba(2, 132, 199, 0.09), inset 0 1px 0 rgba(2, 132, 199, 0.28);
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      background-image:
+        linear-gradient(var(--grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+      background-size: 36px 36px;
+      position: relative;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Subtle tactical scanline texture */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 100;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        var(--scanline) 2px,
+        var(--scanline) 3px
+      );
+      opacity: 0.7;
+    }
+
+    /* Ambient mouse-following radial spotlight */
+    .cursor-spotlight {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(520px circle at var(--mx, 50vw) var(--my, 28vh), var(--spotlight-a), transparent 62%),
+        radial-gradient(280px circle at var(--mx, 50vw) var(--my, 28vh), var(--spotlight-b), transparent 55%);
+      transition: opacity 0.3s ease;
+    }
+    header, main, footer { position: relative; z-index: 2; }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea, select { font-family: inherit; }
+    .container { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+
+    /* Reticle corners utility */
+    .reticle {
+      position: relative;
+      border: 1px solid var(--border);
+      background: var(--bg-panel);
+      transition: border-color 0.22s ease, box-shadow 0.24s ease, background 0.18s ease;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    }
+    .reticle::before,
+    .reticle::after {
+      content: "";
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      pointer-events: none;
+      border-color: var(--reticle);
+      border-style: solid;
+    }
+    .reticle::before { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
+    .reticle::after { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
+    .reticle:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--panel-shadow-hover);
+    }
+
+    /* Top Telemetry Status Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--header-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+    }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 44px;
+      padding: 6px 0;
+      flex-wrap: wrap;
+    }
+    .sys-id {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--text-strong);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+    .sys-id:hover { color: var(--cyan); }
+    .led {
+      width: 7px;
+      height: 7px;
+      background: var(--emerald);
+      box-shadow: 0 0 6px var(--emerald), 0 0 14px rgba(52, 211, 153, 0.55);
+      display: inline-block;
+      animation: pulse 2.2s ease-in-out infinite;
+    }
+    .led.offline {
+      background: var(--amber);
+      box-shadow: 0 0 6px var(--amber), 0 0 14px rgba(245, 158, 11, 0.5);
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.52; }
+    }
+    .telemetry {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      color: var(--text-dim);
+      letter-spacing: 0.04em;
+    }
+    .telemetry strong { color: var(--text); font-weight: 500; }
+    .telemetry .accent { color: var(--cyan); }
+    .telemetry .amber { color: var(--amber); }
+    .topbar-controls { display: flex; align-items: center; gap: 8px; }
+    .ctrl-group {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      background: var(--bg-panel);
+    }
+    .ctrl-btn {
+      border: 0;
+      background: transparent;
+      color: var(--text-dim);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 4px 8px;
+      cursor: pointer;
+      letter-spacing: 0.04em;
+      transition: all 0.14s ease;
+    }
+    .ctrl-btn:hover { color: var(--text-strong); }
+    .ctrl-btn.active { background: var(--cyan-soft); color: var(--cyan); }
+    .theme-btn {
+      border: 1px solid var(--border);
+      background: var(--bg-panel);
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 4px 9px;
+      cursor: pointer;
+      letter-spacing: 0.04em;
+      transition: all 0.14s ease;
+    }
+    .theme-btn:hover { border-color: var(--border-strong); color: var(--cyan); }
+
+    /* Hero Banner */
+    .hero { padding: 30px 0 22px; }
+    .hero-main {
+      padding: 26px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      background-image: linear-gradient(90deg, transparent 8%, var(--rim-glow) 50%, transparent 92%);
+      background-size: 100% 1px;
+      background-repeat: no-repeat;
+      background-position: top center;
+    }
+    .manifest-tag {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--cyan);
+      letter-spacing: 0.08em;
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-family: var(--font-mono);
+      font-size: clamp(1.75rem, 3.6vw, 2.55rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      color: var(--text-strong);
+      margin-bottom: 8px;
+    }
+    .cursor {
+      display: inline-block;
+      width: 0.5em;
+      height: 0.86em;
+      background: var(--cyan);
+      vertical-align: -0.08em;
+      margin-left: 6px;
+      animation: blink 1.1s steps(1) infinite;
+    }
+    @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+    .hero-sub { font-size: 0.92rem; color: var(--text); max-width: 620px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    .tac-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 13px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.04em;
+      border: 1px solid var(--border);
+      background: var(--bg-panel-alt);
+      color: var(--text-strong);
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .tac-btn:hover { border-color: var(--cyan); color: var(--cyan); background: var(--cyan-soft); }
+    .tac-btn.primary {
+      background: var(--cyan);
+      color: #050709;
+      border-color: var(--cyan);
+      font-weight: 600;
+    }
+    .tac-btn.primary:hover { filter: brightness(1.08); color: #050709; box-shadow: 0 0 18px rgba(34, 211, 238, 0.35); }
+    .tac-btn.danger {
+      color: var(--danger);
+      border-color: rgba(248, 113, 113, 0.35);
+      background: var(--danger-soft);
+    }
+    .tac-btn.danger:hover { border-color: var(--danger); }
+    .tac-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    /* Interactive Terminal Prompt Bar */
+    .terminal-wrap { margin-bottom: 22px; }
+    .terminal-box {
+      border: 1px solid var(--border);
+      background: var(--bg-panel);
+      font-family: var(--font-mono);
+      transition: border-color 0.2s ease, box-shadow 0.22s ease;
+    }
+    .terminal-box:focus-within {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.28), 0 0 22px rgba(34, 211, 238, 0.14);
+    }
+    .terminal-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .prompt-prefix { color: var(--cyan); font-size: 0.8rem; white-space: nowrap; user-select: none; }
+    .prompt-input {
+      flex: 1;
+      min-width: 120px;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: var(--text-strong);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+    }
+    .prompt-input::placeholder { color: var(--text-dim); }
+    .quick-cmds {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding: 8px 14px;
+      background: var(--bg-panel-alt);
+    }
+    .cmd-chip {
+      border: 1px solid var(--border);
+      background: var(--bg-panel);
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      padding: 3px 8px;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+    .cmd-chip:hover { border-color: var(--cyan); color: var(--cyan); }
+    .cmd-chip.active { background: var(--cyan-soft); border-color: var(--cyan); color: var(--cyan); }
+    .terminal-out {
+      display: none;
+      padding: 10px 14px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 0.74rem;
+      color: var(--text);
+      line-height: 1.65;
+      white-space: pre-wrap;
+    }
+    .terminal-out.visible { display: block; }
+    .terminal-out .ok { color: var(--emerald); }
+    .terminal-out .hl { color: var(--cyan); }
+    .terminal-out .warn { color: var(--amber); }
+
+    /* API Status Banner */
+    .status-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+      padding: 13px 16px;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      background: var(--amber-soft);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-strong);
+    }
+    .status-banner.visible { display: flex; }
+    .status-banner .msg { line-height: 1.6; }
+    .status-banner .tag { color: var(--amber); font-weight: 600; margin-right: 8px; }
+
+    /* Section Header & Spec Table */
+    .sec { margin-bottom: 34px; }
+    .sec-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .sec-title {
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--text-strong);
+    }
+    .sec-title span { color: var(--cyan); margin-right: 8px; }
+    .sec-meta { font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-dim); letter-spacing: 0.04em; }
+
+    .table-wrap {
+      border: 1px solid var(--border);
+      background: var(--bg-panel);
+      overflow-x: auto;
+    }
+    table.spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 720px;
+      text-align: left;
+    }
+    .spec-table thead th {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: var(--text-dim);
+      padding: 11px 14px;
+      background: var(--bg-panel-alt);
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    .spec-table tbody tr {
+      border-bottom: 1px solid var(--border-subtle);
+      cursor: pointer;
+      transition: background 0.12s ease;
+    }
+    .spec-table tbody tr:last-child { border-bottom: 0; }
+    .spec-table tbody tr:hover {
+      background: linear-gradient(90deg, rgba(34, 211, 238, 0.08), var(--bg-hover) 26%);
+      box-shadow: inset 2px 0 0 var(--cyan);
+    }
+    .spec-table td { padding: 12px 14px; font-size: 0.84rem; vertical-align: middle; }
+    .col-date { font-family: var(--font-mono); font-size: 0.74rem; color: var(--cyan); white-space: nowrap; width: 116px; }
+    .col-title { font-family: var(--font-sans); font-weight: 600; color: var(--text-strong); max-width: 360px; }
+    .col-mood { font-family: var(--font-mono); font-size: 0.72rem; color: var(--text); white-space: nowrap; }
+    .stack-pill {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      padding: 2px 6px;
+      margin: 2px 4px 2px 0;
+      border: 1px solid var(--border);
+      background: var(--bg-panel-alt);
+      color: var(--text);
+    }
+    .status-badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.06em;
+      padding: 2px 8px;
+      border: 1px solid transparent;
+    }
+    .status-public { color: var(--cyan); background: var(--cyan-soft); border-color: rgba(34, 211, 238, 0.30); }
+    .status-private { color: var(--amber); background: var(--amber-soft); border-color: rgba(245, 158, 11, 0.32); }
+    .col-act {
+      text-align: right;
+      white-space: nowrap;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--text-dim);
+    }
+    .spec-table tbody tr:hover .col-act { color: var(--cyan); }
+
+    .empty-row {
+      display: none;
+      text-align: center;
+      padding: 36px 20px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-dim);
+      line-height: 1.7;
+    }
+    .empty-row.visible { display: block; }
+
+    /* Slide-Over Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(0, 0, 0, 0.58);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease;
+    }
+    .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 90;
+      width: min(640px, 100vw);
+      background:
+        linear-gradient(90deg, transparent 5%, var(--rim-glow) 50%, transparent 95%) top / 100% 1px no-repeat,
+        var(--bg-panel);
+      border-left: 1px solid var(--border-strong);
+      box-shadow: -18px 0 48px rgba(0, 0, 0, 0.45), -1px 0 18px rgba(34, 211, 238, 0.10);
+      transform: translateX(100%);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      padding: 24px;
+      gap: 18px;
+      overflow-y: auto;
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--cyan);
+      gap: 10px;
+    }
+    .close-btn {
+      border: 1px solid var(--border);
+      background: var(--bg-panel-alt);
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 3px 9px;
+      cursor: pointer;
+    }
+    .close-btn:hover { border-color: var(--cyan); color: var(--cyan); }
+    .drawer h3 {
+      font-family: var(--font-mono);
+      font-size: 1.32rem;
+      color: var(--text-strong);
+      line-height: 1.3;
+      word-break: break-word;
+    }
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-dim);
+    }
+
+    /* Rendered Safe Markdown */
+    .md-body {
+      font-size: 0.94rem;
+      color: var(--text-strong);
+      line-height: 1.75;
+      word-break: break-word;
+    }
+    .md-body p { margin-bottom: 12px; color: var(--text); }
+    .md-body h1, .md-body h2, .md-body h3, .md-body h4 {
+      font-family: var(--font-mono);
+      color: var(--text-strong);
+      margin: 18px 0 8px;
+      line-height: 1.3;
+    }
+    .md-body h1 { font-size: 1.25rem; border-bottom: 1px solid var(--border-subtle); padding-bottom: 4px; }
+    .md-body h2 { font-size: 1.1rem; }
+    .md-body h3 { font-size: 0.98rem; color: var(--cyan); }
+    .md-body ul { margin: 0 0 12px 20px; color: var(--text); }
+    .md-body li { margin-bottom: 4px; }
+    .md-body blockquote {
+      margin: 12px 0;
+      padding: 8px 14px;
+      border-left: 2px solid var(--cyan);
+      background: var(--bg-panel-alt);
+      color: var(--text);
+    }
+    .md-body code {
+      font-family: var(--font-mono);
+      font-size: 0.84em;
+      background: var(--bg-panel-alt);
+      border: 1px solid var(--border);
+      padding: 1px 5px;
+      color: var(--cyan);
+    }
+    .md-body pre {
+      margin: 12px 0;
+      padding: 12px;
+      background: var(--bg-panel-alt);
+      border: 1px solid var(--border);
+      overflow-x: auto;
+    }
+    .md-body pre code {
+      background: transparent;
+      border: 0;
+      padding: 0;
+      color: var(--text-strong);
+    }
+    .md-body a { color: var(--cyan); text-decoration: underline; }
+    .md-body strong { color: var(--text-strong); }
+
+    /* Editor Form inside Drawer */
+    .form-grid { display: flex; flex-direction: column; gap: 14px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field label {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.06em;
+      color: var(--text-dim);
+    }
+    .field input, .field textarea, .field select {
+      border: 1px solid var(--border);
+      background: var(--bg-panel-alt);
+      color: var(--text-strong);
+      padding: 9px 11px;
+      font-size: 0.86rem;
+      outline: none;
+      transition: border-color 0.14s ease;
+    }
+    .field input:focus, .field textarea:focus, .field select:focus {
+      border-color: var(--cyan);
+    }
+    .field textarea {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      min-height: 260px;
+      resize: vertical;
+      line-height: 1.6;
+    }
+    .vis-toggle { display: inline-flex; border: 1px solid var(--border); }
+    .vis-btn {
+      flex: 1;
+      border: 0;
+      background: var(--bg-panel-alt);
+      color: var(--text-dim);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 8px 10px;
+      cursor: pointer;
+    }
+    .vis-btn.active-public { background: var(--cyan-soft); color: var(--cyan); }
+    .vis-btn.active-private { background: var(--amber-soft); color: var(--amber); }
+
+    .editor-tabs {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+    .preview-box {
+      min-height: 260px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-panel-alt);
+    }
+    .drawer-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-subtle);
+    }
+    .drawer-actions-left, .drawer-actions-right { display: flex; gap: 8px; flex-wrap: wrap; }
+    .form-error {
+      display: none;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--danger);
+      background: var(--danger-soft);
+      border: 1px solid rgba(248, 113, 113, 0.35);
+      padding: 8px 10px;
+    }
+    .form-error.visible { display: block; }
+
+    /* Login Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 110;
+      background: rgba(0, 0, 0, 0.68);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: min(400px, 100%);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--cyan);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 20px 0 36px;
+      margin-top: 12px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-dim);
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .footer-links { display: flex; gap: 16px; flex-wrap: wrap; }
+    .footer-links a:hover { color: var(--cyan); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .led, .cursor { animation: none !important; }
+      .cursor-spotlight { display: none; }
+    }
+    @media (max-width: 920px) {
+      .telemetry { display: none; }
+    }
+    @media (max-width: 600px) {
+      .container { padding: 0 14px; }
+      .hero-main { padding: 20px 18px; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="cursor-spotlight" aria-hidden="true"></div>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="sys-id" href="/">
+        <span id="status-led" class="led" aria-hidden="true"></span>
+        <span>SYS://ALEXZHONG233.TECH/DIARY</span>
+      </a>
+      <div class="telemetry">
+        <span>ENTRIES:<strong id="stat-total">--</strong></span>
+        <span>AUTH:<strong id="stat-auth" class="amber">GUEST</strong></span>
+        <span>UTC+8:<strong class="accent" id="live-clock">--:--:--</strong></span>
+      </div>
+      <div class="topbar-controls">
+        <div class="ctrl-group" role="group" aria-label="Language switch">
+          <button type="button" class="ctrl-btn active" id="btn-en">EN</button>
+          <button type="button" class="ctrl-btn" id="btn-zh">中文</button>
+        </div>
+        <button type="button" class="theme-btn" id="btn-theme">AUTO</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-main reticle">
+        <div>
+          <div class="manifest-tag" data-i18n="manifestTag">[03 // DIARY_LOG_CONSOLE]</div>
+          <h1>DIARY<span class="cursor" aria-hidden="true"></span></h1>
+          <p class="hero-sub" data-i18n="heroSub">
+            Dynamic journal backed by Cloudflare Workers + D1. Public entries are readable by everyone; private entries stay strictly server-isolated behind session auth.
+          </p>
+        </div>
+        <div class="hero-actions">
+          <button type="button" class="tac-btn primary" id="btn-new" style="display:none;" data-i18n="ctaNew">+ NEW_ENTRY</button>
+          <button type="button" class="tac-btn" id="btn-auth" data-i18n="ctaLogin">LOGIN</button>
+          <a class="tac-btn" href="/" data-i18n="ctaHome">&lt;- HOME</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="terminal-wrap" aria-label="Diary command prompt">
+      <div class="terminal-box">
+        <div class="terminal-bar">
+          <span class="prompt-prefix">alex@diary:~$</span>
+          <input id="cmd-input" class="prompt-input" type="text" autocomplete="off" spellcheck="false" placeholder="type a command: help | ls all | filter public | filter tag:<t> | login">
+        </div>
+        <div class="quick-cmds">
+          <button type="button" class="cmd-chip active" data-cmd="ls all">ls all</button>
+          <button type="button" class="cmd-chip" data-cmd="filter public">filter public</button>
+          <button type="button" class="cmd-chip" data-cmd="filter private">filter private</button>
+          <button type="button" class="cmd-chip" data-cmd="new" id="chip-new" style="display:none;">new</button>
+          <button type="button" class="cmd-chip" data-cmd="login" id="chip-auth">login</button>
+          <button type="button" class="cmd-chip" data-cmd="help">help</button>
+          <button type="button" class="cmd-chip" data-cmd="clear">clear</button>
+        </div>
+        <div id="cmd-out" class="terminal-out" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <div id="offline-banner" class="status-banner" role="status">
+      <div class="msg">
+        <span class="tag">[OFFLINE]</span>
+        <span id="offline-text">Unable to reach API endpoint. Deploy the Cloudflare Worker &amp; D1 backend or check the API URL configuration.</span>
+      </div>
+      <button type="button" class="tac-btn" id="btn-retry">RETRY</button>
+    </div>
+
+    <section id="entries" class="sec">
+      <div class="sec-head">
+        <h2 class="sec-title"><span>[01]</span><span data-i18n="entriesTitle">JOURNAL_INDEX</span></h2>
+        <span class="sec-meta" id="filter-status">FILTER: ALL (00) // CLICK ROW TO READ</span>
+      </div>
+      <div class="table-wrap">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th data-i18n="thDate">DATE</th>
+              <th data-i18n="thTitle">TITLE</th>
+              <th data-i18n="thTags">TAGS</th>
+              <th data-i18n="thMood">MOOD</th>
+              <th data-i18n="thVis">VISIBILITY</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="entries-tbody"></tbody>
+        </table>
+        <div id="empty-state" class="empty-row">NO ENTRIES FOUND.</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© <span id="year">2026</span> alexzhong233 // DIARY_EOF</span>
+      <div class="footer-links">
+        <a href="/">HOME</a>
+        <a href="https://github.com/alexzhong233" target="_blank" rel="noopener noreferrer">GITHUB</a>
+        <a href="mailto:hello@alexzhong233.tech">hello@alexzhong233.tech</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Slide-Over Read / Edit Drawer -->
+  <div id="drawer-backdrop" class="drawer-backdrop" aria-hidden="true"></div>
+  <aside id="drawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-header-label">
+    <div class="drawer-top">
+      <span id="drawer-header-label">[ENTRY // VIEW]</span>
+      <button type="button" id="drawer-close" class="close-btn">ESC [X]</button>
+    </div>
+
+    <!-- Read Mode -->
+    <div id="drawer-read" style="display:flex; flex-direction:column; gap:16px; flex:1;">
+      <h3 id="read-title"></h3>
+      <div class="meta-strip">
+        <span id="read-vis" class="status-badge status-public">PUBLIC</span>
+        <span id="read-date"></span>
+        <span id="read-mood"></span>
+      </div>
+      <div id="read-tags"></div>
+      <div id="read-body" class="md-body"></div>
+      <div class="drawer-actions">
+        <div class="drawer-actions-left">
+          <button type="button" id="btn-read-edit" class="tac-btn primary" style="display:none;">EDIT</button>
+        </div>
+        <div class="drawer-actions-right">
+          <button type="button" id="btn-read-close" class="tac-btn">CLOSE</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Edit / Create Mode -->
+    <form id="drawer-form" class="form-grid" style="display:none; flex:1;">
+      <div id="form-error" class="form-error"></div>
+      <div class="field">
+        <label for="f-title" data-i18n="lblTitle">TITLE</label>
+        <input id="f-title" type="text" maxlength="200" required placeholder="Entry title">
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label for="f-date" data-i18n="lblDate">DATE (YYYY-MM-DD)</label>
+          <input id="f-date" type="date" required>
+        </div>
+        <div class="field">
+          <label data-i18n="lblVis">VISIBILITY</label>
+          <div class="vis-toggle" role="group" aria-label="Entry visibility">
+            <button type="button" id="vis-public" class="vis-btn active-public">PUBLIC</button>
+            <button type="button" id="vis-private" class="vis-btn">PRIVATE</button>
+          </div>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label for="f-tags" data-i18n="lblTags">TAGS (COMMA SEPARATED)</label>
+          <input id="f-tags" type="text" placeholder="life, tech, openwrt">
+        </div>
+        <div class="field">
+          <label for="f-mood" data-i18n="lblMood">MOOD</label>
+          <input id="f-mood" type="text" maxlength="40" placeholder="focused / calm / chill">
+        </div>
+      </div>
+      <div class="field" style="flex:1;">
+        <div class="editor-tabs">
+          <label for="f-body" data-i18n="lblBody">CONTENT (MARKDOWN)</label>
+          <div class="ctrl-group">
+            <button type="button" id="tab-write" class="ctrl-btn active">WRITE</button>
+            <button type="button" id="tab-preview" class="ctrl-btn">PREVIEW</button>
+          </div>
+        </div>
+        <textarea id="f-body" maxlength="100000" placeholder="Write entry in Markdown..."></textarea>
+        <div id="f-preview" class="preview-box md-body" style="display:none;"></div>
+      </div>
+      <div class="drawer-actions">
+        <div class="drawer-actions-left">
+          <button type="submit" id="btn-save" class="tac-btn primary">SAVE</button>
+          <button type="button" id="btn-cancel-edit" class="tac-btn">CANCEL</button>
+        </div>
+        <div class="drawer-actions-right">
+          <button type="button" id="btn-delete" class="tac-btn danger" style="display:none;">DELETE</button>
+        </div>
+      </div>
+    </form>
+  </aside>
+
+  <!-- Login Modal -->
+  <div id="login-backdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="login-title">
+    <form id="login-form" class="modal reticle">
+      <div class="modal-head">
+        <span id="login-title">[AUTH // ADMIN_SESSION]</span>
+        <button type="button" id="login-close" class="close-btn">X</button>
+      </div>
+      <div id="login-error" class="form-error"></div>
+      <div class="field">
+        <label for="login-password" data-i18n="lblPass">PASSWORD</label>
+        <input id="login-password" type="password" autocomplete="current-password" required placeholder="Enter admin password">
+      </div>
+      <div style="display:flex; gap:8px; justify-content:flex-end;">
+        <button type="button" id="login-cancel" class="tac-btn">CANCEL</button>
+        <button type="submit" id="login-submit" class="tac-btn primary">SIGN IN</button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    (function () {
+      // Single configurable API base URL (must match worker/wrangler.toml route)
+      const API_BASE = "https://api.alexzhong233.tech";
+
+      const i18n = {
+        en: {
+          manifestTag: "[03 // DIARY_LOG_CONSOLE]",
+          heroSub: "Dynamic journal backed by Cloudflare Workers + D1. Public entries are readable by everyone; private entries stay strictly server-isolated behind session auth.",
+          ctaNew: "+ NEW_ENTRY",
+          ctaLogin: "LOGIN",
+          ctaLogout: "LOGOUT",
+          ctaHome: "<- HOME",
+          entriesTitle: "JOURNAL_INDEX",
+          thDate: "DATE",
+          thTitle: "TITLE",
+          thTags: "TAGS",
+          thMood: "MOOD",
+          thVis: "VISIBILITY",
+          lblTitle: "TITLE",
+          lblDate: "DATE (YYYY-MM-DD)",
+          lblVis: "VISIBILITY",
+          lblTags: "TAGS (COMMA SEPARATED)",
+          lblMood: "MOOD",
+          lblBody: "CONTENT (MARKDOWN)",
+          lblPass: "PASSWORD",
+          emptyPublic: "NO MATCHING ENTRIES. RUN `ls all` OR `help`.",
+          emptyOffline: "API NOT REACHABLE YET. ONCE DEPLOYED TO " + API_BASE + ", ENTRIES WILL LOAD HERE.",
+          offlineText: "Unable to reach " + API_BASE + ". Deploy the Cloudflare Worker & D1 backend (see worker/README.md) or check API_BASE in diary/index.html."
+        },
+        zh: {
+          manifestTag: "[03 // 日记与随笔终端]",
+          heroSub: "基于 Cloudflare Workers + D1 的动态日记页。公开日志所有人可读，私密日志由服务端严格隔离，仅登录后可见与编辑。",
+          ctaNew: "+ 新建日记",
+          ctaLogin: "登录",
+          ctaLogout: "退出登录",
+          ctaHome: "<- 返回首页",
+          entriesTitle: "日志索引",
+          thDate: "日期",
+          thTitle: "标题",
+          thTags: "标签",
+          thMood: "心情",
+          thVis: "可见性",
+          lblTitle: "标题",
+          lblDate: "日期 (YYYY-MM-DD)",
+          lblVis: "可见性",
+          lblTags: "标签（英文逗号分隔）",
+          lblMood: "心情",
+          lblBody: "正文 (MARKDOWN)",
+          lblPass: "管理密码",
+          emptyPublic: "没有匹配的日志。试试 `ls all` 或 `help`。",
+          emptyOffline: "暂未连接到 API。部署到 " + API_BASE + " 后日志会自动加载。",
+          offlineText: "无法连接到 " + API_BASE + "。请先部署 Cloudflare Worker + D1 后端（参考 worker/README.md），或检查 API_BASE 配置。"
+        }
+      };
+
+      let currentLang = "en";
+      let isAuthed = false;
+      let apiOnline = false;
+      let entries = [];
+      let filterMode = "all"; // "all" | "public" | "private" | "tag"
+      let filterTag = "";
+      let activeEntry = null;
+      let editingId = null; // null = create new, string = edit existing
+      let editorVis = "public";
+      let deleteArmed = false;
+
+      // Safe HTML escaping (never pass raw untrusted strings to innerHTML)
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function safeUrl(url) {
+        const trimmed = String(url || "").trim();
+        if (/^(https?:\/\/|\/)/i.test(trimmed)) return escapeHtml(trimmed);
+        return "#";
+      }
+
+      function renderInlineMarkdown(escaped) {
+        let out = escaped;
+        out = out.replace(/`([^`]+)`/g, "<code>$1</code>");
+        out = out.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+        out = out.replace(/\*([^*]+)\*/g, "<em>$1</em>");
+        out = out.replace(/\[([^\]]+)\]\(([^)]+)\)/g, function (_, label, href) {
+          const decodedHref = href.replace(/&amp;/g, "&");
+          return '<a href="' + safeUrl(decodedHref) + '" target="_blank" rel="noopener noreferrer">' + label + "</a>";
+        });
+        return out;
+      }
+
+      // Safe Markdown -> HTML converter (escapes all input first)
+      function renderSafeMarkdown(raw) {
+        const src = String(raw || "").replace(/\r\n/g, "\n");
+        if (!src.trim()) return "";
+        const lines = src.split("\n");
+        const out = [];
+        let inCode = false;
+        let codeLines = [];
+        let inList = false;
+
+        function closeList() {
+          if (inList) {
+            out.push("</ul>");
+            inList = false;
+          }
+        }
+
+        for (let i = 0; i < lines.length; i++) {
+          const line = lines[i];
+          if (line.trim().startsWith("```")) {
+            closeList();
+            if (!inCode) {
+              inCode = true;
+              codeLines = [];
+            } else {
+              out.push("<pre><code>" + escapeHtml(codeLines.join("\n")) + "</code></pre>");
+              inCode = false;
+            }
+            continue;
+          }
+          if (inCode) {
+            codeLines.push(line);
+            continue;
+          }
+
+          const trimmed = line.trim();
+          if (!trimmed) {
+            closeList();
+            continue;
+          }
+
+          const heading = trimmed.match(/^(#{1,4})\s+(.*)$/);
+          if (heading) {
+            closeList();
+            const lvl = heading[1].length;
+            out.push("<h" + lvl + ">" + renderInlineMarkdown(escapeHtml(heading[2])) + "</h" + lvl + ">");
+            continue;
+          }
+
+          if (trimmed.startsWith("> ")) {
+            closeList();
+            out.push("<blockquote>" + renderInlineMarkdown(escapeHtml(trimmed.slice(2))) + "</blockquote>");
+            continue;
+          }
+
+          const bullet = trimmed.match(/^[-*]\s+(.*)$/);
+          if (bullet) {
+            if (!inList) {
+              out.push("<ul>");
+              inList = true;
+            }
+            out.push("<li>" + renderInlineMarkdown(escapeHtml(bullet[1])) + "</li>");
+            continue;
+          }
+
+          closeList();
+          out.push("<p>" + renderInlineMarkdown(escapeHtml(line)) + "</p>");
+        }
+
+        if (inCode) {
+          out.push("<pre><code>" + escapeHtml(codeLines.join("\n")) + "</code></pre>");
+        }
+        closeList();
+        return out.join("\n");
+      }
+
+      // Live UTC+8 clock
+      const clockEl = document.getElementById("live-clock");
+      function updateClock() {
+        try {
+          clockEl.textContent = new Intl.DateTimeFormat("en-GB", {
+            timeZone: "Asia/Shanghai", hour12: false, hour: "2-digit", minute: "2-digit", second: "2-digit"
+          }).format(new Date());
+        } catch (_) { clockEl.textContent = "--:--:--"; }
+      }
+      updateClock();
+      setInterval(updateClock, 1000);
+
+      // Elements
+      const tbody = document.getElementById("entries-tbody");
+      const emptyEl = document.getElementById("empty-state");
+      const filterStatusEl = document.getElementById("filter-status");
+      const statTotalEl = document.getElementById("stat-total");
+      const statAuthEl = document.getElementById("stat-auth");
+      const statusLedEl = document.getElementById("status-led");
+      const offlineBanner = document.getElementById("offline-banner");
+      const offlineText = document.getElementById("offline-text");
+      const btnNew = document.getElementById("btn-new");
+      const btnAuth = document.getElementById("btn-auth");
+      const chipNew = document.getElementById("chip-new");
+      const chipAuth = document.getElementById("chip-auth");
+
+      function updateAuthUI() {
+        const dict = i18n[currentLang];
+        statAuthEl.textContent = isAuthed ? "ADMIN" : "GUEST";
+        statAuthEl.style.color = isAuthed ? "var(--emerald)" : "var(--amber)";
+        btnNew.style.display = isAuthed ? "inline-flex" : "none";
+        btnAuth.textContent = isAuthed ? dict.ctaLogout : dict.ctaLogin;
+        chipNew.style.display = isAuthed ? "inline-block" : "none";
+        chipAuth.textContent = isAuthed ? "logout" : "login";
+        chipAuth.setAttribute("data-cmd", isAuthed ? "logout" : "login");
+      }
+
+      function renderTable() {
+        const dict = i18n[currentLang];
+        tbody.innerHTML = "";
+        entries.forEach((entry) => {
+          const tr = document.createElement("tr");
+          tr.setAttribute("tabindex", "0");
+
+          const tdDate = document.createElement("td");
+          tdDate.className = "col-date";
+          tdDate.textContent = entry.entry_date || "";
+
+          const tdTitle = document.createElement("td");
+          tdTitle.className = "col-title";
+          tdTitle.textContent = entry.title || "(untitled)";
+
+          const tdTags = document.createElement("td");
+          const tags = Array.isArray(entry.tags) ? entry.tags : [];
+          tags.forEach((t) => {
+            const span = document.createElement("span");
+            span.className = "stack-pill";
+            span.textContent = t;
+            tdTags.appendChild(span);
+          });
+
+          const tdMood = document.createElement("td");
+          tdMood.className = "col-mood";
+          tdMood.textContent = entry.mood || "—";
+
+          const tdVis = document.createElement("td");
+          const badge = document.createElement("span");
+          const isPriv = entry.visibility === "private";
+          badge.className = "status-badge " + (isPriv ? "status-private" : "status-public");
+          badge.textContent = isPriv ? "PRIVATE" : "PUBLIC";
+          tdVis.appendChild(badge);
+
+          const tdAct = document.createElement("td");
+          tdAct.className = "col-act";
+          tdAct.textContent = "[READ]";
+
+          tr.append(tdDate, tdTitle, tdTags, tdMood, tdVis, tdAct);
+          tr.addEventListener("click", () => openReadDrawer(entry));
+          tr.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              openReadDrawer(entry);
+            }
+          });
+          tbody.appendChild(tr);
+        });
+
+        statTotalEl.textContent = apiOnline ? String(entries.length).padStart(2, "0") : "--";
+        emptyEl.classList.toggle("visible", entries.length === 0);
+        emptyEl.textContent = apiOnline ? dict.emptyPublic : dict.emptyOffline;
+
+        const label = filterMode === "tag"
+          ? "TAG:" + filterTag.toUpperCase()
+          : filterMode.toUpperCase();
+        filterStatusEl.textContent = `FILTER: ${label} (${String(entries.length).padStart(2, "0")}) // CLICK ROW TO READ`;
+      }
+
+      async function apiFetch(path, options) {
+        const opts = Object.assign({ credentials: "include" }, options || {});
+        if (opts.body && !opts.headers) {
+          opts.headers = { "Content-Type": "application/json" };
+        }
+        return fetch(API_BASE + path, opts);
+      }
+
+      async function loadEntries() {
+        try {
+          const params = new URLSearchParams();
+          if (filterMode === "public" || filterMode === "private") {
+            params.set("visibility", filterMode);
+          } else if (filterMode === "tag" && filterTag) {
+            params.set("tag", filterTag);
+          }
+          const qs = params.toString() ? "?" + params.toString() : "";
+          const res = await apiFetch("/api/entries" + qs);
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          const data = await res.json();
+          apiOnline = true;
+          isAuthed = Boolean(data.authenticated);
+          entries = Array.isArray(data.entries) ? data.entries : [];
+          offlineBanner.classList.remove("visible");
+          statusLedEl.classList.remove("offline");
+          updateAuthUI();
+          renderTable();
+          return true;
+        } catch (_) {
+          apiOnline = false;
+          entries = [];
+          offlineBanner.classList.add("visible");
+          offlineText.textContent = i18n[currentLang].offlineText;
+          statusLedEl.classList.add("offline");
+          updateAuthUI();
+          renderTable();
+          return false;
+        }
+      }
+
+      // Slide-over Drawer
+      const drawer = document.getElementById("drawer");
+      const backdrop = document.getElementById("drawer-backdrop");
+      const drawerHeaderLabel = document.getElementById("drawer-header-label");
+      const drawerRead = document.getElementById("drawer-read");
+      const drawerForm = document.getElementById("drawer-form");
+      const formError = document.getElementById("form-error");
+      const fTitle = document.getElementById("f-title");
+      const fDate = document.getElementById("f-date");
+      const fTags = document.getElementById("f-tags");
+      const fMood = document.getElementById("f-mood");
+      const fBody = document.getElementById("f-body");
+      const fPreview = document.getElementById("f-preview");
+      const visPublicBtn = document.getElementById("vis-public");
+      const visPrivateBtn = document.getElementById("vis-private");
+      const tabWrite = document.getElementById("tab-write");
+      const tabPreview = document.getElementById("tab-preview");
+      const btnDelete = document.getElementById("btn-delete");
+      const btnReadEdit = document.getElementById("btn-read-edit");
+
+      function showFormError(msg) {
+        if (!msg) {
+          formError.textContent = "";
+          formError.classList.remove("visible");
+        } else {
+          formError.textContent = msg;
+          formError.classList.add("visible");
+        }
+      }
+
+      function setEditorVisibility(vis) {
+        editorVis = vis === "private" ? "private" : "public";
+        visPublicBtn.classList.toggle("active-public", editorVis === "public");
+        visPrivateBtn.classList.toggle("active-private", editorVis === "private");
+      }
+
+      function setEditorTab(tab) {
+        const preview = tab === "preview";
+        tabWrite.classList.toggle("active", !preview);
+        tabPreview.classList.toggle("active", preview);
+        fBody.style.display = preview ? "none" : "block";
+        fPreview.style.display = preview ? "block" : "none";
+        if (preview) {
+          fPreview.innerHTML = renderSafeMarkdown(fBody.value);
+        }
+      }
+
+      function openReadDrawer(entry) {
+        activeEntry = entry;
+        drawerHeaderLabel.textContent = "[ENTRY // " + (entry.entry_date || "VIEW") + "]";
+        drawerRead.style.display = "flex";
+        drawerForm.style.display = "none";
+
+        document.getElementById("read-title").textContent = entry.title || "(untitled)";
+        const visEl = document.getElementById("read-vis");
+        const isPriv = entry.visibility === "private";
+        visEl.className = "status-badge " + (isPriv ? "status-private" : "status-public");
+        visEl.textContent = isPriv ? "PRIVATE" : "PUBLIC";
+
+        document.getElementById("read-date").textContent = entry.entry_date || "";
+        document.getElementById("read-mood").textContent = entry.mood ? "MOOD: " + entry.mood : "";
+
+        const tagsWrap = document.getElementById("read-tags");
+        tagsWrap.innerHTML = "";
+        (Array.isArray(entry.tags) ? entry.tags : []).forEach((t) => {
+          const span = document.createElement("span");
+          span.className = "stack-pill";
+          span.textContent = "#" + t;
+          tagsWrap.appendChild(span);
+        });
+
+        document.getElementById("read-body").innerHTML = renderSafeMarkdown(entry.body || "");
+        btnReadEdit.style.display = isAuthed ? "inline-flex" : "none";
+
+        drawer.classList.add("open");
+        backdrop.classList.add("open");
+      }
+
+      function todayISO() {
+        return new Date().toISOString().slice(0, 10);
+      }
+
+      function openEditDrawer(entry) {
+        if (!isAuthed) {
+          openLoginModal();
+          return;
+        }
+        deleteArmed = false;
+        showFormError("");
+        setEditorTab("write");
+        drawerRead.style.display = "none";
+        drawerForm.style.display = "flex";
+
+        if (entry) {
+          editingId = entry.id;
+          activeEntry = entry;
+          drawerHeaderLabel.textContent = "[ENTRY // EDIT]";
+          fTitle.value = entry.title || "";
+          fDate.value = entry.entry_date || todayISO();
+          fTags.value = Array.isArray(entry.tags) ? entry.tags.join(", ") : "";
+          fMood.value = entry.mood || "";
+          fBody.value = entry.body || "";
+          setEditorVisibility(entry.visibility);
+          btnDelete.style.display = "inline-flex";
+          btnDelete.textContent = "DELETE";
+        } else {
+          editingId = null;
+          activeEntry = null;
+          drawerHeaderLabel.textContent = "[ENTRY // NEW]";
+          fTitle.value = "";
+          fDate.value = todayISO();
+          fTags.value = "";
+          fMood.value = "";
+          fBody.value = "";
+          setEditorVisibility("public");
+          btnDelete.style.display = "none";
+        }
+
+        drawer.classList.add("open");
+        backdrop.classList.add("open");
+        fTitle.focus();
+      }
+
+      function closeDrawer() {
+        drawer.classList.remove("open");
+        backdrop.classList.remove("open");
+        deleteArmed = false;
+      }
+
+      document.getElementById("drawer-close").addEventListener("click", closeDrawer);
+      document.getElementById("btn-read-close").addEventListener("click", closeDrawer);
+      document.getElementById("btn-cancel-edit").addEventListener("click", () => {
+        if (editingId && activeEntry) {
+          openReadDrawer(activeEntry);
+        } else {
+          closeDrawer();
+        }
+      });
+      backdrop.addEventListener("click", closeDrawer);
+      btnReadEdit.addEventListener("click", () => { if (activeEntry) openEditDrawer(activeEntry); });
+      btnNew.addEventListener("click", () => openEditDrawer(null));
+      visPublicBtn.addEventListener("click", () => setEditorVisibility("public"));
+      visPrivateBtn.addEventListener("click", () => setEditorVisibility("private"));
+      tabWrite.addEventListener("click", () => setEditorTab("write"));
+      tabPreview.addEventListener("click", () => setEditorTab("preview"));
+
+      drawerForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        showFormError("");
+        const payload = {
+          title: fTitle.value.trim(),
+          entry_date: fDate.value.trim(),
+          visibility: editorVis,
+          tags: fTags.value.split(",").map((t) => t.trim()).filter(Boolean),
+          mood: fMood.value.trim(),
+          body: fBody.value
+        };
+        const btnSave = document.getElementById("btn-save");
+        btnSave.disabled = true;
+        try {
+          const url = editingId ? "/api/entries/" + encodeURIComponent(editingId) : "/api/entries";
+          const method = editingId ? "PUT" : "POST";
+          const res = await apiFetch(url, { method, body: JSON.stringify(payload) });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) {
+            showFormError(data.error || "Save failed (HTTP " + res.status + ").");
+            return;
+          }
+          await loadEntries();
+          if (data.entry) openReadDrawer(data.entry);
+          else closeDrawer();
+          printOutText("[OK] Entry saved.", "ok");
+        } catch (_) {
+          showFormError("Network error while saving entry.");
+        } finally {
+          btnSave.disabled = false;
+        }
+      });
+
+      btnDelete.addEventListener("click", async () => {
+        if (!editingId) return;
+        if (!deleteArmed) {
+          deleteArmed = true;
+          btnDelete.textContent = "CONFIRM DELETE";
+          return;
+        }
+        btnDelete.disabled = true;
+        try {
+          const res = await apiFetch("/api/entries/" + encodeURIComponent(editingId), { method: "DELETE" });
+          if (!res.ok) {
+            const data = await res.json().catch(() => ({}));
+            showFormError(data.error || "Delete failed.");
+            return;
+          }
+          closeDrawer();
+          await loadEntries();
+          printOutText("[OK] Entry deleted.", "ok");
+        } catch (_) {
+          showFormError("Network error while deleting entry.");
+        } finally {
+          btnDelete.disabled = false;
+          deleteArmed = false;
+        }
+      });
+
+      // Login Modal
+      const loginBackdrop = document.getElementById("login-backdrop");
+      const loginForm = document.getElementById("login-form");
+      const loginPassword = document.getElementById("login-password");
+      const loginError = document.getElementById("login-error");
+
+      function openLoginModal() {
+        loginError.textContent = "";
+        loginError.classList.remove("visible");
+        loginPassword.value = "";
+        loginBackdrop.classList.add("open");
+        loginPassword.focus();
+      }
+      function closeLoginModal() {
+        loginBackdrop.classList.remove("open");
+      }
+
+      document.getElementById("login-close").addEventListener("click", closeLoginModal);
+      document.getElementById("login-cancel").addEventListener("click", closeLoginModal);
+      loginBackdrop.addEventListener("click", (e) => { if (e.target === loginBackdrop) closeLoginModal(); });
+
+      async function doLogout() {
+        try {
+          await apiFetch("/api/auth/logout", { method: "POST" });
+        } catch (_) {}
+        isAuthed = false;
+        if (filterMode === "private") filterMode = "all";
+        updateAuthUI();
+        closeDrawer();
+        await loadEntries();
+        printOutText("[OK] Signed out.", "ok");
+      }
+
+      btnAuth.addEventListener("click", () => {
+        if (isAuthed) doLogout();
+        else openLoginModal();
+      });
+
+      loginForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        loginError.textContent = "";
+        loginError.classList.remove("visible");
+        const submitBtn = document.getElementById("login-submit");
+        submitBtn.disabled = true;
+        try {
+          const res = await apiFetch("/api/auth/login", {
+            method: "POST",
+            body: JSON.stringify({ password: loginPassword.value })
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) {
+            loginError.textContent = data.error || "Invalid credentials.";
+            loginError.classList.add("visible");
+            return;
+          }
+          isAuthed = true;
+          closeLoginModal();
+          updateAuthUI();
+          await loadEntries();
+          printOutText("[OK] Authenticated as ADMIN.", "ok");
+        } catch (_) {
+          loginError.textContent = "Unable to reach " + API_BASE + ".";
+          loginError.classList.add("visible");
+        } finally {
+          submitBtn.disabled = false;
+        }
+      });
+
+      document.getElementById("btn-retry").addEventListener("click", () => loadEntries());
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          closeLoginModal();
+          closeDrawer();
+        }
+      });
+
+      // Terminal Prompt
+      const cmdInput = document.getElementById("cmd-input");
+      const cmdOut = document.getElementById("cmd-out");
+      const chips = document.querySelectorAll(".cmd-chip");
+
+      function setChipActive(cmd) {
+        chips.forEach((c) => c.classList.toggle("active", c.getAttribute("data-cmd") === cmd));
+      }
+
+      function printOutText(text, cls) {
+        cmdOut.textContent = "";
+        const span = document.createElement("span");
+        if (cls) span.className = cls;
+        span.textContent = text;
+        cmdOut.appendChild(span);
+        cmdOut.classList.add("visible");
+      }
+
+      function runCommand(raw) {
+        const cmd = raw.trim().toLowerCase();
+        if (!cmd) return;
+        setChipActive(cmd === "ls" ? "ls all" : cmd);
+
+        if (cmd === "clear") {
+          cmdOut.classList.remove("visible");
+          cmdOut.textContent = "";
+          cmdInput.value = "";
+          return;
+        }
+        if (cmd === "help") {
+          printOutText(
+            "AVAILABLE COMMANDS:\n" +
+            "  ls [all]          list visible entries\n" +
+            "  filter public     show only public entries\n" +
+            "  filter private    show only private entries (requires login)\n" +
+            "  filter tag:<t>    filter entries by tag\n" +
+            "  new               create new entry (requires login)\n" +
+            "  login / logout    manage admin session\n" +
+            "  theme             cycle AUTO / LIGHT / DARK\n" +
+            "  lang              toggle EN / 中文\n" +
+            "  cd .. | home      return to homepage\n" +
+            "  clear             clear console output",
+            "hl"
+          );
+          return;
+        }
+        if (cmd === "ls" || cmd === "ls all" || cmd === "filter all") {
+          filterMode = "all";
+          filterTag = "";
+          setChipActive("ls all");
+          loadEntries();
+          printOutText("[OK] Listing all accessible entries.", "ok");
+          return;
+        }
+        if (cmd === "filter public") {
+          filterMode = "public";
+          filterTag = "";
+          loadEntries();
+          printOutText("[OK] Filtered visibility: PUBLIC.", "ok");
+          return;
+        }
+        if (cmd === "filter private") {
+          if (!isAuthed) {
+            printOutText("[LOCKED] Login required to view private entries.", "warn");
+            openLoginModal();
+            return;
+          }
+          filterMode = "private";
+          filterTag = "";
+          loadEntries();
+          printOutText("[OK] Filtered visibility: PRIVATE.", "ok");
+          return;
+        }
+        if (cmd.startsWith("filter tag:")) {
+          const tag = cmd.slice("filter tag:".length).trim();
+          if (!tag) {
+            printOutText("Usage: filter tag:<name>", "warn");
+            return;
+          }
+          filterMode = "tag";
+          filterTag = tag;
+          loadEntries();
+          printOutText("[OK] Filtered tag: " + tag, "ok");
+          return;
+        }
+        if (cmd === "new") {
+          openEditDrawer(null);
+          return;
+        }
+        if (cmd === "login") {
+          openLoginModal();
+          return;
+        }
+        if (cmd === "logout") {
+          doLogout();
+          return;
+        }
+        if (cmd === "theme") {
+          cycleTheme();
+          printOutText("[OK] theme switched to " + themeBtn.textContent + ".", "ok");
+          return;
+        }
+        if (cmd === "lang") {
+          applyLang(currentLang === "en" ? "zh" : "en");
+          printOutText("[OK] language switched to " + currentLang.toUpperCase() + ".", "ok");
+          return;
+        }
+        if (cmd === "cd .." || cmd === "home") {
+          window.location.href = "/";
+          return;
+        }
+        printOutText("command not found: " + cmd + " — try help.", "warn");
+      }
+
+      cmdInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          runCommand(cmdInput.value);
+          cmdInput.value = "";
+        }
+      });
+      chips.forEach((chip) => {
+        chip.addEventListener("click", () => runCommand(chip.getAttribute("data-cmd")));
+      });
+
+      // Language toggle
+      const btnEn = document.getElementById("btn-en");
+      const btnZh = document.getElementById("btn-zh");
+      function applyLang(lang) {
+        currentLang = lang === "zh" ? "zh" : "en";
+        const dict = i18n[currentLang];
+        document.documentElement.lang = currentLang === "zh" ? "zh-CN" : "en";
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const k = el.getAttribute("data-i18n");
+          if (dict[k] !== undefined) el.textContent = dict[k];
+        });
+        offlineText.textContent = dict.offlineText;
+        btnEn.classList.toggle("active", currentLang === "en");
+        btnZh.classList.toggle("active", currentLang === "zh");
+        try { localStorage.setItem("home_lang", currentLang); } catch (_) {}
+        updateAuthUI();
+        renderTable();
+      }
+      btnEn.addEventListener("click", () => applyLang("en"));
+      btnZh.addEventListener("click", () => applyLang("zh"));
+
+      // Theme toggle
+      const themeBtn = document.getElementById("btn-theme");
+      const themeOrder = ["auto", "light", "dark"];
+      function getThemePref() {
+        try {
+          const v = localStorage.getItem("home_theme");
+          return v === "light" || v === "dark" ? v : "auto";
+        } catch (_) { return "auto"; }
+      }
+      function applyTheme(mode) {
+        if (mode === "light" || mode === "dark") {
+          document.documentElement.setAttribute("data-theme", mode);
+          try { localStorage.setItem("home_theme", mode); } catch (_) {}
+        } else {
+          document.documentElement.removeAttribute("data-theme");
+          try { localStorage.removeItem("home_theme"); } catch (_) {}
+        }
+        themeBtn.textContent = mode.toUpperCase();
+      }
+      function cycleTheme() {
+        const cur = getThemePref();
+        applyTheme(themeOrder[(themeOrder.indexOf(cur) + 1) % themeOrder.length]);
+      }
+      themeBtn.addEventListener("click", cycleTheme);
+
+      // Ambient mouse spotlight
+      if (!window.matchMedia || !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        let rafPending = false;
+        let lastX = window.innerWidth * 0.5;
+        let lastY = window.innerHeight * 0.28;
+        const rootStyle = document.documentElement.style;
+        window.addEventListener("pointermove", (e) => {
+          lastX = e.clientX;
+          lastY = e.clientY;
+          if (!rafPending) {
+            rafPending = true;
+            requestAnimationFrame(() => {
+              rootStyle.setProperty("--mx", lastX + "px");
+              rootStyle.setProperty("--my", lastY + "px");
+              rafPending = false;
+            });
+          }
+        }, { passive: true });
+      }
+
+      // Init
+      let savedLang = null;
+      try { savedLang = localStorage.getItem("home_lang"); } catch (_) {}
+      applyLang(savedLang === "zh" || savedLang === "en" ? savedLang : ((navigator.language || "").toLowerCase().startsWith("zh") ? "zh" : "en"));
+      applyTheme(getThemePref());
+      document.getElementById("year").textContent = String(new Date().getFullYear());
+      loadEntries();
+    })();
+  </script>
+</body>
+</html>
