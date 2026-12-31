@@ -1,0 +1,30 @@
+# Cloudflare Worker configuration for alexzhong233 diary/journal API
+# API base URL: https://api.alexzhong233.tech
+# To swap subdomains: update the `routes` pattern below and `API_BASE` in `diary/index.html`.
+
+name = "alexzhong233-diary-api"
+main = "src/index.ts"
+compatibility_date = "2025-01-01"
+
+[vars]
+# Strictly scoped CORS origin (must match the static site origin; no trailing slash)
+ALLOWED_ORIGIN = "https://alexzhong233.tech"
+
+# Custom domain route (uncomment after adding the DNS record / Workers custom domain in Cloudflare)
+# routes = [
+#   { pattern = "api.alexzhong233.tech", custom_domain = true }
+# ]
+
+# D1 database binding
+# 1. Create the DB:   npx wrangler d1 create diary-db
+# 2. Paste the returned `database_id` below.
+[[d1_databases]]
+binding = "DB"
+database_name = "diary-db"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+
+# Required secrets (DO NOT hardcode them here; set via `wrangler secret put`):
+#   npx wrangler secret put ADMIN_PASSWORD_HASH
+#     Format: pbkdf2_sha256$<iterations>$<salt_base64>$<derived_key_base64>
+#   npx wrangler secret put SESSION_SECRET
+#     Random 32+ byte base64/hex string used to HMAC-SHA256 sign session cookies.
