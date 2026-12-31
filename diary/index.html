@@ -1065,18 +1065,24 @@
 
       function safeUrl(url) {
         const trimmed = String(url || "").trim();
-        if (/^(https?:\/\/|\/)/i.test(trimmed)) return escapeHtml(trimmed);
+        if (/^(https?:\/\/|\/(?!\/))/i.test(trimmed)) return escapeHtml(trimmed);
         return "#";
       }
 
       function renderInlineMarkdown(escaped) {
-        let out = escaped;
-        out = out.replace(/`([^`]+)`/g, "<code>$1</code>");
+        const codeSpans = [];
+        let out = escaped.replace(/`([^`]+)`/g, function (_, code) {
+          const idx = codeSpans.push("<code>" + code + "</code>") - 1;
+          return "\u0000CODE" + idx + "\u0000";
+        });
         out = out.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
         out = out.replace(/\*([^*]+)\*/g, "<em>$1</em>");
         out = out.replace(/\[([^\]]+)\]\(([^)]+)\)/g, function (_, label, href) {
           const decodedHref = href.replace(/&amp;/g, "&");
           return '<a href="' + safeUrl(decodedHref) + '" target="_blank" rel="noopener noreferrer">' + label + "</a>";
+        });
+        out = out.replace(/\u0000CODE(\d+)\u0000/g, function (_, idx) {
+          return codeSpans[Number(idx)] || "";
         });
         return out;
       }
@@ -1256,8 +1262,16 @@
 
       async function apiFetch(path, options) {
         const opts = Object.assign({ credentials: "include" }, options || {});
-        if (opts.body && !opts.headers) {
-          opts.headers = { "Content-Type": "application/json" };
+        const method = String(opts.method || "GET").toUpperCase();
+        const headers = Object.assign({}, opts.headers || {});
+        if (opts.body && !headers["Content-Type"]) {
+          headers["Content-Type"] = "application/json";
+        }
+        if (method !== "GET" && method !== "HEAD") {
+          headers["X-Diary-Request"] = "1";
+        }
+        if (Object.keys(headers).length > 0) {
+          opts.headers = headers;
         }
         return fetch(API_BASE + path, opts);
       }
@@ -1284,6 +1298,7 @@
           return true;
         } catch (_) {
           apiOnline = false;
+          isAuthed = false;
           entries = [];
           offlineBanner.classList.add("visible");
           offlineText.textContent = i18n[currentLang].offlineText;
@@ -1373,7 +1388,16 @@
       }
 
       function todayISO() {
-        return new Date().toISOString().slice(0, 10);
+        try {
+          return new Intl.DateTimeFormat("en-CA", {
+            timeZone: "Asia/Shanghai",
+            year: "numeric",
+            month: "2-digit",
+            day: "2-digit"
+          }).format(new Date());
+        } catch (_) {
+          return new Date(Date.now() + 8 * 60 * 60 * 1000).toISOString().slice(0, 10);
+        }
       }
 
       function openEditDrawer(entry) {

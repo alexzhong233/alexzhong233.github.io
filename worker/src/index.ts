@@ -45,6 +45,8 @@ const MAX_BODY_LEN = 100_000;
 const MAX_MOOD_LEN = 40;
 const MAX_TAGS = 12;
 const MAX_TAG_LEN = 32;
+const DEFAULT_PAGE_LIMIT = 100;
+const MAX_PAGE_LIMIT = 200;
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const ID_RE = /^[a-zA-Z0-9_-]{1,80}$/;
 
@@ -57,12 +59,18 @@ function corsHeaders(request: Request, env: Env): Headers {
     headers.set("Access-Control-Allow-Origin", allowed);
     headers.set("Access-Control-Allow-Credentials", "true");
     headers.set("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS");
-    headers.set("Access-Control-Allow-Headers", "Content-Type");
+    headers.set("Access-Control-Allow-Headers", "Content-Type, X-Diary-Request");
     headers.set("Access-Control-Max-Age", "86400");
     headers.set("Vary", "Origin");
   }
 
   return headers;
+}
+
+function isAllowedWriteOrigin(request: Request, env: Env): boolean {
+  const allowed = (env.ALLOWED_ORIGIN || "").trim();
+  const origin = (request.headers.get("Origin") || "").trim();
+  return Boolean(allowed && origin && origin === allowed);
 }
 
 function jsonResponse(
@@ -138,7 +146,8 @@ async function verifyPassword(password: string, storedHash: string): Promise<boo
   if (parts.length !== 4 || parts[0] !== "pbkdf2_sha256") return false;
 
   const iterations = Number(parts[1]);
-  if (!Number.isInteger(iterations) || iterations < 10_000 || iterations > 1_000_000) {
+  // Cloudflare Workers Web Crypto PBKDF2 enforces a hard cap of 100,000 iterations.
+  if (!Number.isInteger(iterations) || iterations < 10_000 || iterations > 100_000) {
     return false;
   }
 
@@ -280,6 +289,30 @@ function rowToDTO(row: EntryRow): EntryDTO {
   };
 }
 
+function todayShanghaiISO(): string {
+  try {
+    return new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Asia/Shanghai",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    }).format(new Date());
+  } catch {
+    return new Date(Date.now() + 8 * 60 * 60 * 1000).toISOString().slice(0, 10);
+  }
+}
+
+function isValidCalendarDate(dateStr: string): boolean {
+  if (!DATE_RE.test(dateStr)) return false;
+  const [y, m, d] = dateStr.split("-").map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, d));
+  return (
+    dt.getUTCFullYear() === y &&
+    dt.getUTCMonth() === m - 1 &&
+    dt.getUTCDate() === d
+  );
+}
+
 function validateEntryInput(raw: unknown): { ok: true; value: EntryInput } | { ok: false; error: string } {
   if (!raw || typeof raw !== "object") {
     return { ok: false, error: "Invalid JSON payload." };
@@ -327,9 +360,9 @@ function validateEntryInput(raw: unknown): { ok: true; value: EntryInput } | { o
   const entryDate =
     typeof obj.entry_date === "string" && obj.entry_date.trim()
       ? obj.entry_date.trim()
-      : new Date().toISOString().slice(0, 10);
-  if (!DATE_RE.test(entryDate)) {
-    return { ok: false, error: "entry_date must be YYYY-MM-DD." };
+      : todayShanghaiISO();
+  if (!isValidCalendarDate(entryDate)) {
+    return { ok: false, error: "entry_date must be a valid YYYY-MM-DD date." };
   }
 
   return {
@@ -356,6 +389,11 @@ export default {
 
     if (method === "OPTIONS") {
       return new Response(null, { status: 204, headers: corsHeaders(request, env) });
+    }
+
+    // Reject cross-origin and sibling-subdomain CSRF on all state-changing requests.
+    if (method !== "GET" && method !== "HEAD" && !isAllowedWriteOrigin(request, env)) {
+      return errorResponse("Forbidden origin.", 403, request, env);
     }
 
     try {
@@ -436,17 +474,25 @@ export default {
           binds.push(tagParam);
         }
 
+        const rawLimit = Number(url.searchParams.get("limit"));
+        const limit = Number.isInteger(rawLimit) && rawLimit > 0
+          ? Math.min(rawLimit, MAX_PAGE_LIMIT)
+          : DEFAULT_PAGE_LIMIT;
+        const rawOffset = Number(url.searchParams.get("offset"));
+        const offset = Number.isInteger(rawOffset) && rawOffset >= 0 ? rawOffset : 0;
+
         const whereClause = conditions.length > 0 ? `WHERE ${conditions.join(" AND ")}` : "";
         const sql = `
           SELECT id, title, body, visibility, tags, mood, entry_date, created_at, updated_at
           FROM entries
           ${whereClause}
           ORDER BY entry_date DESC, created_at DESC
+          LIMIT ? OFFSET ?
         `;
 
-        const result = await env.DB.prepare(sql).bind(...binds).all<EntryRow>();
+        const result = await env.DB.prepare(sql).bind(...binds, limit, offset).all<EntryRow>();
         const entries = (result.results || []).map(rowToDTO);
-        return jsonResponse({ entries, authenticated: authed }, 200, request, env);
+        return jsonResponse({ entries, authenticated: authed, limit, offset }, 200, request, env);
       }
 
       // Entries: create (auth required)
@@ -486,7 +532,12 @@ export default {
       // Entries: single item routes (/api/entries/:id)
       const entryMatch = path.match(/^\/api\/entries\/([^/]+)$/);
       if (entryMatch) {
-        const id = decodeURIComponent(entryMatch[1]);
+        let id: string;
+        try {
+          id = decodeURIComponent(entryMatch[1]);
+        } catch {
+          return errorResponse("Invalid entry id.", 400, request, env);
+        }
         if (!ID_RE.test(id)) return errorResponse("Invalid entry id.", 400, request, env);
 
         // GET /api/entries/:id

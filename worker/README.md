@@ -25,7 +25,7 @@ npx wrangler d1 execute diary-db --remote --file=./schema.sql
 
 Do **not** commit real passwords or secrets to Git.
 
-Generate a `PBKDF2/SHA-256` hash for your admin password (format: `pbkdf2_sha256$<iterations>$<salt_b64>$<hash_b64>`):
+Generate a `PBKDF2/SHA-256` hash for your admin password (format: `pbkdf2_sha256$<iterations>$<salt_b64>$<hash_b64>`; note Cloudflare Workers Web Crypto enforces a hard cap of **100,000** PBKDF2 iterations):
 
 ```bash
 node -e '
@@ -59,7 +59,9 @@ npx wrangler deploy
 
 In `worker/wrangler.toml`, uncomment the `routes` block (or bind `api.alexzhong233.tech` under **Workers & Pages → alexzhong233-diary-api → Settings → Domains & Routes** in the Cloudflare Dashboard).
 
-Because `alexzhong233.tech` and `api.alexzhong233.tech` share the same registrable domain, the `HttpOnly; Secure; SameSite=Lax` session cookie works cleanly across both with `credentials: "include"`.
+Because `alexzhong233.tech` and `api.alexzhong233.tech` share the same registrable domain, the `HttpOnly; Secure; SameSite=Lax` session cookie works cleanly across both with `credentials: "include"`. All state-changing requests (`POST`/`PUT`/`DELETE`) additionally require an exact `Origin` match against `ALLOWED_ORIGIN`.
+
+> **Recommended hardening**: Add a Cloudflare WAF Rate Limiting rule for `POST https://api.alexzhong233.tech/api/auth/login` (e.g. 5 requests / minute per IP) to throttle password brute-force attempts.
 
 ## API Summary
 
